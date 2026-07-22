@@ -38,21 +38,13 @@ Internal asset management platform built through multiple versioned releases, wi
 Internal license tracking app with role-based access (Viewer/Editor/Admin), optimistic locking for concurrent edits, audit logging, and expiration alerts via SMS/email.
 `Next.js` `TypeScript` `Prisma` `Socket.io`
 
-#### 🧮 Gold Zakat & Gold Bar Budget Calculators
-Gold-themed financial calculators with live pricing, purity handling, and regional variants for Egypt and Saudi Arabia.
-`React` `TypeScript`
-
-#### 🎟️ Scratch-Card Coupon Widget
-A dark-gold, RTL Arabic promotional widget with canvas-based scratch interaction, duplicate-detection via Google Apps Script, and WooCommerce login gating.
-`JavaScript` `Canvas API` `WooCommerce`
-
 ---
 
 ### 📫 Let's Connect
 
 <p align="left">
-  <a href="mailto:your-email@example.com"><img src="https://img.shields.io/badge/Email-D14836?style=for-the-badge&logo=gmail&logoColor=white"/></a>
-  <a href="https://linkedin.com/in/your-linkedin"><img src="https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white"/></a>
+  <a href="mailto:fadyezzat2483@gmail.com"><img src="https://img.shields.io/badge/Email-D14836?style=for-the-badge&logo=gmail&logoColor=white"/></a>
+  <a href="https://linkedin.com/in/fadyezzat"><img src="https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white"/></a>
 </p>
 
 ---
