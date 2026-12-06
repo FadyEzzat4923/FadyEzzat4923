@@ -28,29 +28,24 @@
 > 1 Next.js frontend • 1 auth server • 8 tool servers • 1 HTTPS gateway
 
 ```mermaid
-flowchart TB
-    U(["👷 Engineers<br/>HVAC · Fire · Structure · Electrical · BIM"])
-    G{{"🔐 HTTPS gateway (Caddy)"}}
-    F["⚛️ Next.js 16 frontend<br/>one sign-in · tools per department · per-user themes"]
-    A["🛡️ Auth server<br/>users · departments · tools · health checks"]
-    subgraph T["🧰 8 tool servers · Express 5 + Prisma + PostgreSQL"]
-        direction LR
-        T1["❄️ HAP"] ~~~ T2["🔥 Fire"] ~~~ T3["🏢 Structure"] ~~~ T4["⚡ ETAB"]
-        T5["🌬️ Air"] ~~~ T6["📐 ADFD"] ~~~ T7["🔑 Licenses"] ~~~ T8["🧩 Revit"]
-    end
-    E[["⚙️ Engines: Python · PowerShell · C#"]]
-    D["💻 Desktop: ETAB Agent · Revit add-ins"]
+flowchart LR
+    U(["👷 Engineers"])
+    G{{"🔐 HTTPS<br/>gateway"}}
+    F["⚛️ Next.js 16<br/>frontend"]
+    A["🛡️ Auth<br/>server"]
+    T["🧰 8 tool servers<br/>HAP · Fire · Structure<br/>ETAB · Air · ADFD<br/>Licenses · Revit"]
+    E[["⚙️ Engines<br/>Python · PowerShell · C#"]]
+    D["💻 Desktop Agent<br/>& Revit add-ins"]
 
     U --> G --> F
-    F -- "JWT" --> A
-    F -- "REST + Socket.IO live updates" --> T
-    A -- "sync users & departments" --> T
-    T -- "child processes" --> E
-    D <-->|"signed tickets · long-polling"| T
+    F -->|JWT| A
+    A -->|sync| T
+    F -->|REST + Socket.IO| T
+    T -->|spawn| E
+    D <-->|tickets| T
 
     classDef gold fill:#1a1b26,stroke:#D4AF37,stroke-width:2px,color:#f5f5f5
-    class U,G,F,A,E,D,T1,T2,T3,T4,T5,T6,T7,T8 gold
-    style T fill:#11121a,stroke:#D4AF37,stroke-dasharray:4 3,color:#D4AF37
+    class U,G,F,A,T,E,D gold
 ```
 
 | Tool | What it does |
