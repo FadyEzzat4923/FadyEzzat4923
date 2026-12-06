@@ -27,18 +27,30 @@
 
 > 1 Next.js frontend • 1 auth server • 8 tool servers • 1 HTTPS gateway
 
-```text
-           ┌──────────────────── Next.js 16 frontend (React 19) ────────────────────┐
-           │  one sign-in · per-department tools · per-user themes · live updates   │
-           └───────────────┬──────────────────────────────────────┬─────────────────┘
-                           │ JWT                                  │ Socket.IO
-                 ┌─────────▼─────────┐            ┌───────────────▼────────────────┐
-                 │   Auth server     │──sync────▶│ Tool servers (Express+Prisma)  │
-                 │ users · depts ·   │            │ HAP · Fire · Structure · ETAB  │
-                 │ tools · health    │            │ Air · ADFD · Licenses · Revit  │
-                 └───────────────────┘            └───────────────┬────────────────┘
-                                                                  │ child processes
-                                                  Python · PowerShell · C# engines
+```mermaid
+flowchart TB
+    U(["👷 Engineers<br/>HVAC · Fire · Structure · Electrical · BIM"])
+    G{{"🔐 HTTPS gateway (Caddy)"}}
+    F["⚛️ Next.js 16 frontend<br/>one sign-in · tools per department · per-user themes"]
+    A["🛡️ Auth server<br/>users · departments · tools · health checks"]
+    subgraph T["🧰 8 tool servers · Express 5 + Prisma + PostgreSQL"]
+        direction LR
+        T1["❄️ HAP"] ~~~ T2["🔥 Fire"] ~~~ T3["🏢 Structure"] ~~~ T4["⚡ ETAB"]
+        T5["🌬️ Air"] ~~~ T6["📐 ADFD"] ~~~ T7["🔑 Licenses"] ~~~ T8["🧩 Revit"]
+    end
+    E[["⚙️ Engines: Python · PowerShell · C#"]]
+    D["💻 Desktop: ETAB Agent · Revit add-ins"]
+
+    U --> G --> F
+    F -- "JWT" --> A
+    F -- "REST + Socket.IO live updates" --> T
+    A -- "sync users & departments" --> T
+    T -- "child processes" --> E
+    D <-->|"signed tickets · long-polling"| T
+
+    classDef gold fill:#1a1b26,stroke:#D4AF37,stroke-width:2px,color:#f5f5f5
+    class U,G,F,A,E,D,T1,T2,T3,T4,T5,T6,T7,T8 gold
+    style T fill:#11121a,stroke:#D4AF37,stroke-dasharray:4 3,color:#D4AF37
 ```
 
 | Tool | What it does |
@@ -73,31 +85,33 @@
   <img src="https://skillicons.dev/icons?i=ts,react,nextjs,nodejs,express,nestjs,postgres,prisma,tailwind,threejs,python,cs,powershell,git" />
 </p>
 
-**Frontend:** Next.js 16 (App Router, React Compiler), React 19, TypeScript, TanStack Query, Tailwind CSS 4, Motion, three.js, Zod
-**Backend:** Node.js, Express 5, NestJS, Prisma 7, PostgreSQL, Socket.IO, JWT, Helmet, Multer
-**Engines & Desktop:** Python (ezdxf, openpyxl, reportlab), PowerShell, C# (Windows apps, Revit add-ins)
-**Files & Reports:** DXF, PDF, Excel (ExcelJS, SheetJS), Word (.docx), Puppeteer
-**Infra:** Caddy reverse proxy, Windows servers, Cloudflare
-**Also:** WordPress/WooCommerce, Elementor, WPML, SMS APIs (Vodafone, Orange)
+| Area | Tools |
+|---|---|
+| 🎨 **Frontend** | Next.js 16 (App Router, React Compiler) · React 19 · TypeScript · TanStack Query · Tailwind CSS 4 · Motion · three.js · Zod |
+| 🛠️ **Backend** | Node.js · Express 5 · NestJS · Prisma 7 · PostgreSQL · Socket.IO · JWT · Helmet · Multer |
+| ⚙️ **Engines & Desktop** | Python (ezdxf, openpyxl, reportlab) · PowerShell · C# (Windows apps, Revit add-ins) |
+| 📄 **Files & Reports** | DXF · PDF · Excel (ExcelJS, SheetJS) · Word (.docx) · Puppeteer |
+| 🌐 **Infra** | Caddy reverse proxy · Windows servers · Cloudflare |
+| 🛒 **Also** | WordPress/WooCommerce · Elementor · WPML · SMS APIs (Vodafone, Orange) |
 
 ---
 
 ### 🌟 Featured Projects
 
 #### 🏗️ AI System *(private, in production)*
-A multi-service engineering platform: one auth server, 8 tool servers, a Next.js frontend and native engines in Python, PowerShell and C#.
+A multi-service engineering platform: one auth server, 8 tool servers, a Next.js frontend and native engines in Python, PowerShell and C#.<br/>
 `Next.js` `React 19` `Express 5` `Prisma` `PostgreSQL` `Socket.IO` `Python` `C#`
 
 #### 🗂️ Assets Manager System
-Internal asset management platform built over several versioned releases, with real-time updates, barcode printing and role-based access.
+Internal asset management platform built over several versioned releases, with real-time updates, barcode printing and role-based access.<br/>
 `Next.js` `TypeScript` `Prisma` `Socket.IO` `PostgreSQL`
 
 #### 📋 License Manager System
-License tracking with roles (Viewer/Editor/Admin), optimistic locking for concurrent edits, audit logging, and expiry alerts by SMS and email.
+License tracking with roles (Viewer/Editor/Admin), optimistic locking for concurrent edits, audit logging, and expiry alerts by SMS and email.<br/>
 `Next.js` `TypeScript` `Prisma` `Socket.IO`
 
 #### 🛒 [Bundle Builder](https://github.com/FadyEzzat4923/Bundle_Builder)
-A multi-step security-system bundle builder with variant-aware selection, live pricing and saved progress.
+A multi-step security-system bundle builder with variant-aware selection, live pricing and saved progress.<br/>
 `React` `TypeScript` `Zustand` `Tailwind CSS`
 
 ---
@@ -105,8 +119,11 @@ A multi-step security-system bundle builder with variant-aware selection, live p
 ### 📊 GitHub Stats
 
 <p align="center">
-  <img height="165" src="https://github-readme-stats.vercel.app/api?username=FadyEzzat4923&show_icons=true&theme=tokyonight&title_color=D4AF37&icon_color=D4AF37&hide_border=true" />
-  <img height="165" src="https://github-readme-stats.vercel.app/api/top-langs/?username=FadyEzzat4923&layout=compact&theme=tokyonight&title_color=D4AF37&hide_border=true" />
+  <img width="100%" src="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=FadyEzzat4923&theme=tokyonight" alt="Profile details" />
+</p>
+<p align="center">
+  <img width="49%" src="https://github-profile-summary-cards.vercel.app/api/cards/stats?username=FadyEzzat4923&theme=tokyonight" alt="GitHub stats" />
+  <img width="49%" src="https://github-profile-summary-cards.vercel.app/api/cards/most-commit-language?username=FadyEzzat4923&theme=tokyonight" alt="Most used languages" />
 </p>
 <p align="center">
   <img src="https://streak-stats.demolab.com?user=FadyEzzat4923&theme=tokyonight&ring=D4AF37&fire=D4AF37&currStreakLabel=D4AF37&hide_border=true" />
